@@ -1,3 +1,5 @@
+import API_BASE_URL from "./config.js";
+
 let submit = document.getElementById("submit");
 submit.onclick = () => {
   postReq();
@@ -9,7 +11,7 @@ function postReq() {
   let role = document.getElementById("role").value;
 
   console.log(username, password, role);
-  fetch("http://localhost:8080/login", {
+  fetch(`${API_BASE_URL}/login`, {
     method: "POST",
     headers: {
       "content-Type": "application/json",
@@ -64,7 +66,7 @@ function getcustomer(){
 
   console.log(customer_details.userId);
 
-  fetch(`http://localhost:8080/customerGet/${customer_details.userId}`)
+  fetch(`${API_BASE_URL}/customerGet/${customer_details.userId}`)
   .then((response) => {
     console.log(response);
     if (response.status >= 200) {

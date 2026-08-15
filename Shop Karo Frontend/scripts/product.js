@@ -1,4 +1,5 @@
 import navbar from "./navbar.js";
+import API_BASE_URL from "./config.js";
 
 let nav = document.getElementById("navbar");
 nav.innerHTML = navbar();
@@ -9,7 +10,7 @@ function byCategoryName(val) {
     redirect: "follow",
   };
 
-  fetch(`http://localhost:8080/category/name?category=${val}`, requestOptions)
+  fetch(`${API_BASE_URL}/category/name?category=${val}`, requestOptions)
     .then((response) => response.json())
     .then((result) => {
       console.log(result);
@@ -25,7 +26,7 @@ function getProducts() {
   let sessionid = JSON.parse(sessionStorage.getItem("customer")) || null;
   // console.log(sessionid);
 
-  fetch(`http://localhost:8080/products`)
+  fetch(`${API_BASE_URL}/products`)
     .then((response) => response.json())
     .then((result) => {
       console.log(result);

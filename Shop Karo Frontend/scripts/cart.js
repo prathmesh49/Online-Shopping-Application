@@ -1,4 +1,5 @@
 import navbar from "./navbar.js";
+import API_BASE_URL from "./config.js";
 
 let nav = document.getElementById("navbar");
 nav.innerHTML = navbar();
@@ -10,7 +11,7 @@ function addProduct(val) {
   };
 
   fetch(
-    `http://localhost:8080/carts/viewProducts?cartId=${val}`,
+    `${API_BASE_URL}/carts/viewProducts?cartId=${val}`,
     requestOptions
   )
     .then((response) => response.json())

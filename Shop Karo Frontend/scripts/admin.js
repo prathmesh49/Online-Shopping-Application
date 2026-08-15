@@ -1,4 +1,5 @@
 import navbar from "./adminNav.js";
+import API_BASE_URL from "./config.js";
 
 let nav = document.getElementById("navbar");
 nav.innerHTML = navbar();
@@ -15,7 +16,7 @@ function logout() {
     };
     console.log(sessionid.uuid);
   
-    fetch(`http://localhost:8080/logout?key=${sessionid.uuid}`, requestOptions)
+    fetch(`${API_BASE_URL}/logout?key=${sessionid.uuid}`, requestOptions)
       .then((result) => {
         console.log(result);
         console.log("check p1");

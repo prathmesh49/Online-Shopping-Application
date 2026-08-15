@@ -1,3 +1,5 @@
+import API_BASE_URL from "./config.js";
+
 let submit = document.getElementById("submit");
 
 submit.onclick = () => {
@@ -17,7 +19,7 @@ function postReq() {
   let state = document.getElementById("state").value;
   let country = document.getElementById("country").value;
   let pincode = document.getElementById("pincode").value;
-  fetch("http://localhost:8080/customerSave", {
+  fetch(`${API_BASE_URL}/customerSave`, {
     method: "POST",
     headers: {
       "content-Type": "application/json",
@@ -59,7 +61,7 @@ function postReq() {
   });
 }
 `
-fetch("http://localhost:8080/customerSave",{
+fetch(`${API_BASE_URL}/customerSave`,{
         method:"POST",
         headers:{
             "content-Type": "application/json",

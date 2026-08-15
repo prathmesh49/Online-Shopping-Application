@@ -25,6 +25,12 @@ public class ProductController {
 
 	@Autowired
 	private ProductService ps;
+
+	@GetMapping("/healthCheck")
+	public ResponseEntity<String> getHealthCheck(){
+		
+		return new ResponseEntity<>("Health check passed!",HttpStatus.OK);
+	}
 	
 	@GetMapping("/products")
 	public ResponseEntity<List<Product>> getAllProducts(){
